@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/ginjigo/ginji"
+	"github.com/ginjigo/middleware"
 	"{{.Name}}/internal/database"
 	"{{.Name}}/internal/handlers"
 )
@@ -15,9 +16,10 @@ func main() {
 	app := ginji.New()
 
 	// Middlewares
-	app.Use(ginji.Logger())
-	app.Use(ginji.Recovery())
-	app.Use(ginji.CORS(ginji.DefaultCORS()))
+	// Middlewares
+	{{if contains .Middlewares "Logger"}}app.Use(middleware.Logger()){{end}}
+	{{if contains .Middlewares "Recovery"}}app.Use(ginji.Recovery()){{end}}
+	{{if contains .Middlewares "CORS"}}app.Use(ginji.CORS(ginji.DefaultCORS())){{end}}
 
 	// Routes
 	app.Get("/", handlers.HelloHandler)

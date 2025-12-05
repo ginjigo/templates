@@ -3,7 +3,9 @@ module {{.Name}}
 go 1.23.0
 
 require (
-	github.com/ginjigo/ginji v0.1.9
+	github.com/ginjigo/ginji v0.3.1
+	github.com/ginjigo/middleware v0.0.2
+	github.com/ginjigo/schema v0.0.1
 {{if eq .ORM "GORM"}}
 	gorm.io/gorm v1.25.12
 {{if eq .Database "SQLite"}}	gorm.io/driver/sqlite v1.5.6{{end}}
